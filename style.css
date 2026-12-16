@@ -1,0 +1,88 @@
+/*
+Theme Name: ClassicWeb
+Theme URI: https://github.com/arazgray/classicweb
+Author: Araz Gray
+Author URI: https://arazgray.com/
+Author Email: contact@arazgray.com
+Description: A classic blog with a light masthead, dark navigation, date badges, and a widget sidebar.
+Version: 2.0.0
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 8.2
+License: All rights reserved
+Text Domain: classicweb
+Domain Path: /languages
+Tags: blog, two-columns, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, rtl-language-support
+*/
+
+:root { --accent: #8a211a; --ink: #252525; --muted: #555; --rule: #ccc; --page: #fff; --panel: #f4f4f4; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: .16em; }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3 { line-height: 1.2; }
+.shell { width: min(100% - 2rem, 1160px); margin-inline: auto; }
+.brand { padding-block: 2rem; }
+.site-name { margin: 0; font-size: clamp(2.1rem, 7vw, 4rem); line-height: 1.06; }
+.site-name a, .entry-title a { color: inherit; text-decoration: none; }
+.entry-title a:hover { text-decoration: underline; }
+.tagline { margin-block: .55rem 0; }
+.custom-logo { max-width: 7.5rem; }
+.site-nav .shell, .site-nav ul, .category-nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .85rem; }
+.site-nav ul, .category-nav ul { list-style: none; margin-block: 0; padding: 0; }
+.site-nav a, .category-nav a { display: inline-block; padding: .4rem 0; text-decoration: none; }
+.site-nav a:hover, .site-nav [aria-current="page"], .category-nav a:hover { text-decoration: underline; }
+.site-nav .sub-menu, .site-nav .children { padding-inline-start: 1rem; font-size: .9em; }
+.nav-extra { margin-inline-start: auto; }
+.layout { padding-block: 1.5rem 2.5rem; }
+.layout > *, .entry > * { min-width: 0; }
+.listing { margin-block: 0 1.3rem; }
+.entry { margin-block: 0 1.65rem; }
+.entry-title { margin-block: 0 .4rem; }
+.entry-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .8rem; font-size: .875rem; color: var(--muted); }
+.entry-content { margin-block: .85rem; }
+.entry-content p { margin-block: 0 1rem; }
+.entry-content > :last-child { margin-block-end: 0; }
+.entry-content pre { padding: .85rem; background: var(--panel); }
+.entry-content blockquote { border-inline-start: .2rem solid var(--rule); padding-inline-start: 1em; margin-inline: 0; }
+.entry-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .8rem; margin-block-start: .85rem; font-size: .85rem; }
+.entry-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.entry-tags a, .entry-categories a { padding: .15rem .45rem; background: var(--panel); }
+.featured { margin: 0 0 1rem; }
+.featured img { display: block; }
+.widget { margin-block: 0 1rem; padding: .85rem; background: var(--panel); }
+.widget h2 { margin-block: 0 .5rem; font-size: 1.15rem; }
+.site-footer { padding-block: 1rem; border-block-start: 1px solid var(--rule); }
+.search-form { display: flex; flex-wrap: wrap; gap: .25rem; }
+.search-field, .comment-form input:not([type="submit"], [type="checkbox"]), textarea { border: 1px solid #777; padding: .35em .55em; background: #fff; color: #222; }
+.search-submit, .submit { border: 0; padding: .42em .65em; background: var(--accent); color: #fff; cursor: pointer; }
+.pagination { padding-block: 1rem; }
+.page-numbers { padding: .25em .55em; }
+.page-numbers.current { background: var(--panel); }
+
+/* The gray panels and date badges of the original blog */
+:root { --ink: #292929; --muted: #555; --accent: #32536b; --panel: #eee; --page: #f6f6f6; }
+body { background: var(--page) url("images/bg.png"); }
+.masthead { background: #fff; }
+.brand { position: relative; min-height: 210px; padding-block: 3.6rem 2.5rem; }
+.site-name { color: #141414; font-weight: 750; }
+.header-search { position: absolute; inset-inline-end: 0; top: .3rem; }
+.header-search .search-field { width: min(40vw, 13rem); }
+.site-nav { background: linear-gradient(#434343, #272727); }
+.site-nav a { color: #fff; }
+.category-nav { background: linear-gradient(#f7f7f7, #e7e7e7); border-block-end: 1px solid #ccc; }
+.category-nav a { color: #3f4853; font-size: .9em; }
+.layout { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); gap: 1.2rem; }
+.entry, .comments, .empty { margin-block-end: 1.2rem; padding: .85rem 1rem; border: 1px solid #d2d2d2; background: #fff; box-shadow: 0 1px 3px #0001; }
+.entry-header { position: relative; padding-inline-end: 5rem; }
+.entry-title { font-size: clamp(1.3rem, 4vw, 1.85rem); font-weight: 520; }
+.entry-meta time { display: grid; grid-template-rows: auto auto; position: absolute; inset-inline-end: 0; top: 0; width: 4.4rem; background: #e8e8e8; text-align: center; }
+.entry-meta .date-day { grid-row: 2; font-weight: 700; font-size: 1.3rem; }
+.entry-meta .date-month { background: #dbdbdb; font-size: .72rem; }
+.entry-content { margin-block: 1.25rem; }
+.entry-links { padding: .45rem; background: #f0f0f0; }
+.widget { border: 1px solid #d0d0d0; background: #fff; }
+.widget h2 { border-block-end: 1px solid #ddd; background: #f2f2f2; margin: -.85rem -.85rem .65rem; padding: .55rem .85rem; }
+@media (max-width: 700px) {
+	.layout { display: block; }
+	.brand { min-height: auto; }
+}
