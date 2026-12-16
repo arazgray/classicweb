@@ -1,0 +1,68 @@
+
+#sidebar
+{
+    height: 1px; width: 0px; visibility: hidden;
+}
+.content-posts
+{
+    margin: 5px 0 0 0; 
+    width: 980px;
+}
+.content-posts-top
+{
+    width: 952px;
+}
+.content-posts-top-description
+{
+    width: 900px;
+}
+.content-posts-middle
+{
+    width: 920px;
+}
+.content-posts-bottom
+{
+    width: 973px;
+}
+.content-comments-item
+{
+    width: 950px;
+    margin: 10px 0 -5px 0px; 
+}
+
+.content-posts-top-cat
+{
+	margin:-45px 0 -10px 0;
+}
+.hr
+{
+    width: 890px;
+}
+.content-comments-item-content p
+{ 
+    width: 940px;
+}
+.comment-respond
+{
+    width: 945px; height: auto;
+    margin: 15px 0 0 0px;        
+}
+.comment-respond span
+{
+
+    width: 850px;
+}
+.comment-respond form
+{
+    position: relative; float: right;
+    width: 940px;
+}
+.comment-respond form #comment-left
+{
+    width: 718px;
+
+}
+.comment-respond form #comment-left textarea
+{
+        min-width:697px; max-width:697px; height:100px;  
+}

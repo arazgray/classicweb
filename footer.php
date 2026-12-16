@@ -1,10 +1,25 @@
-<footer class="site-footer">
-	<div class="shell">
-		<?php dynamic_sidebar( 'bottombar' ); ?>
-		<p><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
-			<span aria-hidden="true"> · </span><a href="<?php echo esc_url( get_feed_link() ); ?>"><?php esc_html_e( 'RSS feed', 'classicweb' ); ?></a></p>
-	</div>
-</footer>
-<?php wp_footer(); ?>
-</body>
+            <!-- Bottombar -->    
+            <div id="bottombar" class="center">
+                <div id="bottombar-inside" class="center" class="widget-area"> 
+
+						<?php if ( ! dynamic_sidebar( 'Footer' ) ) : ?>       
+						<?php endif; // end sidebar widget area ?>   
+
+                </div>
+            </div>
+            <!-- Footer -->
+            <footer id="footer" class="center">
+                <div id="footer-inside" class="center">
+                    <div id="footer-right">         
+					<?php echo '<a href="#header">';bloginfo('name'); echo "</a>&trade; - "; bloginfo('description'); echo "<br>" ?>
+                    کپی‌رایت &copy; 2005-<?php echo date("Y");?>، تمامی حقوق نوشته‌ها و برخی از تصاویر محفوظ است.
+                    </div>
+                    <div id="footer-left">
+                        <img src="<?php echo get_template_directory_uri();?>/images/html5.png" id="html5">
+                        <span>HTML5 and depended technologies.</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </body>
 </html>
