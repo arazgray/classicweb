@@ -2,9 +2,9 @@
 
 The original Heshzad blog layout, with its dark navigation bar, date badges, and sidebar.
 
-![Original ClassicWeb screenshot](screenshot.png)
+![ClassicWeb running on WordPress 7.2](docs/restored.png)
 
-[See the restored theme running on WordPress 7.2](docs/restored.png)
+[Original screenshot](docs/original-screenshot.png)
 
 ## Install
 
