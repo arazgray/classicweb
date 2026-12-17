@@ -2,7 +2,15 @@
 
 The original Heshzad blog layout, with its dark navigation bar, date badges, and sidebar.
 
-![ClassicWeb running on WordPress 7.2](docs/restored.png)
+## Screenshots
+
+### English (LTR)
+
+![ClassicWeb in English on WordPress 7.2](docs/restored-en.png)
+
+### فارسی (RTL)
+
+![ClassicWeb in Persian on WordPress 7.2](docs/restored.png)
 
 [Original screenshot](docs/original-screenshot.png)
 
@@ -16,7 +24,16 @@ Tested on WordPress 7.2 and PHP 8.5. Choose **English (United States)** or **ف�
 
 ## Demo
 
-Import [`demo/content.xml`](demo/content.xml) into a test site via **Tools → Import → WordPress**. The sample posts, pages, and comment do not change your site settings.
+On a test site, import one file under **Tools → Import → WordPress**: [English](demo/content-en.xml) or [فارسی](demo/content.xml). Both include sample posts, pages, categories, tags, a comment, and a menu. Set the matching **Site Language**, choose **Your latest posts** under **Settings → Reading**, and assign the imported menu to **Primary navigation**.
+
+## WordPress 7.2 changes
+
+- Restored the fixed-width layout, date badges, and both widget areas.
+- Replaced the separate browser-detection script with WordPress-enqueued styles while retaining the original browser-specific stylesheets.
+- Updated archive, search, and 404 templates. Sharing controls now use links for the current post.
+- Moved comments, threaded replies, and the comment-cookie consent field to WordPress.
+
+[Restoration PR #1](https://github.com/arazgray/classicweb/pull/1)
 
 ## Notes
 
