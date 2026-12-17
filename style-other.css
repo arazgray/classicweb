@@ -1,0 +1,23 @@
+#sidebar-menu-socialnetowrks *
+{
+   position: relative; float: right;
+   width: 30px; height: 30px;
+   margin-left: 1px;
+   cursor: pointer;
+   background: url('images/socialnetworks-full.png');
+   background-size: 215px 60px;
+}
+#sidebar-menu-socialnetowrks-fb{background-position: -185px 0;}
+#sidebar-menu-socialnetowrks-fb:hover{background-position: -185px -30px;}
+#sidebar-menu-socialnetowrks-tw{background-position: -153px 0;}
+#sidebar-menu-socialnetowrks-tw:hover{background-position: -153px -30px;}
+#sidebar-menu-socialnetowrks-pl{background-position: -123px 0;}
+#sidebar-menu-socialnetowrks-pl:hover{background-position: -123px -30px;}
+#sidebar-menu-socialnetowrks-be{background-position: -92px 0;}
+#sidebar-menu-socialnetowrks-be:hover{background-position: -92px -30px;}
+#sidebar-menu-socialnetowrks-da{background-position: -62px 0;}
+#sidebar-menu-socialnetowrks-da:hover{background-position: -62px -30px;}
+#sidebar-menu-socialnetowrks-gh{background-position: -31px 0;}
+#sidebar-menu-socialnetowrks-gh:hover{background-position: -31px -30px;}
+#sidebar-menu-socialnetowrks-li{background-position: 0px 0;}
+#sidebar-menu-socialnetowrks-li:hover{background-position: 0px -30px;}

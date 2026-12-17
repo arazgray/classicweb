@@ -1,44 +1,62 @@
 <?php get_header(); ?>
-<div class="shell layout">
 
-	<main id="main" tabindex="-1">
-		<?php if ( is_archive() ) : ?>
-			<header class="listing">
-				<?php the_archive_title( '<h1>', '</h1>' ); ?>
-				<?php the_archive_description(); ?>
-			</header>
-		<?php elseif ( is_search() ) : ?>
-			<h1 class="listing">
-				<?php
-				/* translators: %s: The visitor's search term. */
-				printf( esc_html__( 'Search results for: %s', 'classicweb' ), '<bdi>' . esc_html( get_search_query( false ) ) . '</bdi>' );
-				?>
-			</h1>
-		<?php elseif ( is_home() && ! is_front_page() ) : ?>
-			<h1 class="listing"><?php single_post_title(); ?></h1>
-		<?php endif; ?>
+    <!-- Content Container -->
+    <div class="center" id="content-cotainer" >
+    <div class="center" id="content-cotainer-inside" >
+           <?php get_sidebar(); ?>
+           <!-- Contents -->
+           <div id="content">
+            <?php if ( have_posts() ) : ?>
+                <?php while ( have_posts() ) : the_post(); ?>
+                    <article <?php post_class( 'content-posts' ); ?> id="post-<?php the_ID(); ?>">
+                        <span class="content-posts-top">
+                           <a href="<?php the_permalink() ?>" class="post-titles"><h2><?php the_title(); ?></h2></a>
+                           <span class="content-posts-top-description" class="meta">
+                                   <img class="icons" src="<?php echo get_template_directory_uri();?>/images/icon-post.png" width="9px" height="12px">
+                                       <?php esc_html_e( 'Published in', 'classicweb' ); ?> <?php the_category(', ') ?>&nbsp;<?php edit_post_link(__( 'Edit', 'classicweb' ),'(',')'); ?>
+                           </span>
+                           <div class="content-posts-top-cat">
+                            <span class="content-posts-top-cat-top"><?php the_time('F Y') ?></span>
+                            <span class="content-posts-top-cat-bottom"><?php the_time('j') ?></span>
+                        </div>
+                       </span>
+                        <span class="content-posts-middle" class="entry">
+                            <?php the_content('<span class="more-link-container">(' . esc_html__( 'Continue reading', 'classicweb' ) . ')</span>'); ?>
+                        </span>
+                        <span class="content-posts-bottom" class="postmetadata">
+                           <span class="content-posts-bottom-comments"><?php comments_popup_link(__( 'No comments', 'classicweb' ), __( 'One comment', 'classicweb' ), __( '% comments', 'classicweb' )); ?></span>
+                           <span class="content-posts-bottom-options">
+                           <label> <?php esc_html_e( 'Share:', 'classicweb' ); ?></label>
+                             <span class="content-posts-bottom-options-sharing">
+                               <a href="<?php echo esc_url( 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( get_permalink() ) ); ?>" aria-label="<?php esc_attr_e( 'Facebook', 'classicweb' ); ?>" ><span class="content-posts-bottom-options-sharing-item" id="content-posts-bottom-options-sharing-fb"></span></a>
+                               <a href="<?php echo esc_url( 'https://twitter.com/intent/tweet?url=' . rawurlencode( get_permalink() ) ); ?>" aria-label="<?php esc_attr_e( 'X', 'classicweb' ); ?>" ><span class="content-posts-bottom-options-sharing-item" id="content-posts-bottom-options-sharing-tw"></span></a>
+                               <a href="<?php echo esc_url( 'mailto:?body=' . rawurlencode( get_permalink() ) ); ?>" aria-label="<?php esc_attr_e( 'Email', 'classicweb' ); ?>" ><span class="content-posts-bottom-options-sharing-item" id="content-posts-bottom-options-sharing-pl"></span></a>
+                               <a href="<?php echo esc_url( 'https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode( get_permalink() ) ); ?>" aria-label="<?php esc_attr_e( 'LinkedIn', 'classicweb' ); ?>" ><span class="content-posts-bottom-options-sharing-item" id="content-posts-bottom-options-sharing-li"></span></a>
+                               <a href="<?php echo esc_url( 'mailto:?body=' . rawurlencode( get_permalink() ) ); ?>" aria-label="<?php esc_attr_e( 'Email', 'classicweb' ); ?>" ><span class="content-posts-bottom-options-sharing-item" id="content-posts-bottom-options-sharing-de"></span></a>
+                               <!--<a href="<?php echo esc_url( 'mailto:?body=' . rawurlencode( get_permalink() ) ); ?>" aria-label="<?php esc_attr_e( 'Email', 'classicweb' ); ?>" ><span class="content-posts-bottom-options-sharing-item" id="content-posts-bottom-options-sharing-pi"></span></a>-->
+                             </span>
+                             <?php the_tags('<span class="content-posts-bottom-tags">','</span><span class="content-posts-bottom-tags">',''); ?>
+                        </span>
+                      </span>
+                    </article>
 
-		<?php if ( have_posts() ) : ?>
-			<div class="entries">
-				<?php while ( have_posts() ) : ?>
-					<?php the_post(); ?>
-					<?php get_template_part( 'entry' ); ?>
-					<?php if ( is_singular() && ( comments_open() || get_comments_number() ) ) : ?>
-						<?php comments_template(); ?>
-					<?php endif; ?>
-				<?php endwhile; ?>
-			</div>
-			<?php the_posts_pagination(); ?>
-		<?php else : ?>
-			<div class="empty">
-				<?php if ( is_404() ) : ?>
-					<h1><?php esc_html_e( 'Page not found', 'classicweb' ); ?></h1>
-				<?php endif; ?>
-				<p><?php esc_html_e( 'Nothing found. Try searching for something else.', 'classicweb' ); ?></p>
-				<?php get_search_form(); ?>
-			</div>
-		<?php endif; ?>
-	</main>
-	<?php get_sidebar(); ?>
-</div>
+                <?php endwhile; ?>
+                <span id="content-navlinks">
+                   <?php posts_nav_link(' ', __( 'Newer posts', 'classicweb' ), ' '); ?><br>
+                   <?php posts_nav_link(' ', ' ', __( 'Older posts', 'classicweb' )); ?>
+                </span>
+                <?php else : ?>
+                       <span id="content-notfound">
+                          <h2><?php esc_html_e( '404 — Page not found.', 'classicweb' ); ?></h2><br>
+                          <span id="title-desc"><?php esc_html_e( 'If you think something is wrong, please report it on the contact page.', 'classicweb' ); ?></span>
+                        <!--<form role="search" method="get" action="<?php echo esc_url( home_url() ); ?>" id="notfound-searchform">
+                            <input type="submit" value="<?php esc_attr_e( 'Search', 'classicweb' ); ?>">
+                            <input type="text" name="s" placeholder="<?php esc_attr_e( 'Search', 'classicweb' ); ?>">
+                        </form>-->
+                       </span>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+
 <?php get_footer(); ?>
