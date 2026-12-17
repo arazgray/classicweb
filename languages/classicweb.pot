@@ -8,10 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-17T06:39:37+00:00\n"
+"POT-Creation-Date: 2026-12-17 00:00+0000\n"
 "Project-Id-Version: ClassicWeb 2.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/classicweb\n"
-"X-Domain: classicweb\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
@@ -57,21 +56,45 @@ msgstr ""
 msgid "Copyright © 2005–%s. All rights reserved for the posts and some images."
 msgstr ""
 
-#: functions.php:10
+#: footer.php:22
+msgid "HTML5 and related technologies."
+msgstr ""
+
+#: functions.php:13
 #: header.php:48
 msgid "Primary navigation"
 msgstr ""
 
-#: functions.php:63
+#: functions.php:66
 msgid "Sidebar Widgets"
 msgstr ""
 
-#: functions.php:71
+#: functions.php:74
 msgid "Bottombar"
 msgstr ""
 
-#: functions.php:88
+#: functions.php:91
 msgid "Your comment is awaiting moderation."
+msgstr ""
+
+#: functions/theme-language.php:35
+msgid "Select a valid theme language."
+msgstr ""
+
+#: functions/theme-language.php:43
+msgid "Theme Settings"
+msgstr ""
+
+#: functions/theme-language.php:81
+msgid "Theme Language"
+msgstr ""
+
+#: functions/theme-language.php:84
+msgid "Use WordPress Site Language"
+msgstr ""
+
+#: functions/theme-language.php:89
+msgid "Changes the public theme interface and text direction. The dashboard and your content are not changed."
 msgstr ""
 
 #: header.php:26

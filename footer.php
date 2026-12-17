@@ -19,7 +19,7 @@
                     </div>
                     <div id="footer-left">
                         <img src="<?php echo get_template_directory_uri();?>/images/html5.png" id="html5">
-                        <span>HTML5 and depended technologies.</span>
+                        <span><?php esc_html_e( 'HTML5 and related technologies.', 'classicweb' ); ?></span>
                     </div>
                 </div>
             </footer>

@@ -20,11 +20,13 @@ Upload the theme ZIP under **Appearance → Themes → Add New → Upload Theme*
 
 Assign a menu to **Primary navigation**. The original **Sidebar Widgets** and **Bottombar** areas are available under **Appearance → Widgets**. The desktop layout keeps its original width; the columns fit smaller screens.
 
-Tested on WordPress 7.2 and PHP 8.5. Choose **English (United States)** or **فارسی** under **Settings → General → Site Language**. For another language, start with [`languages/classicweb.pot`](languages/classicweb.pot).
+Tested on WordPress 7.2 and PHP 8.5.
+
+**Appearance → Theme Settings → Theme Language** offers English, فارسی, Türkçe, Azerbaijani, and <bdi lang="azb" dir="rtl">آذربایجان تۆرکجه‌سی</bdi>. The setting controls public-facing labels and layout direction, not the dashboard, posts, or custom menu labels. Choose **Use WordPress Site Language** to follow WordPress instead.
 
 ## Demo
 
-On a test site, import one file under **Tools → Import → WordPress**: [English](demo/content-en.xml) or [فارسی](demo/content.xml). Both include sample posts, pages, categories, tags, a comment, and a menu. Set the matching **Site Language**, choose **Your latest posts** under **Settings → Reading**, and assign the imported menu to **Primary navigation**.
+On a test site, import one file under **Tools → Import → WordPress**: [English](demo/content-en.xml) or [فارسی](demo/content.xml). Both include sample posts, pages, categories, tags, a comment, and a menu. Set the matching **Theme Language**, choose **Your latest posts** under **Settings → Reading**, and assign the imported menu to **Primary navigation**.
 
 ## WordPress 7.2 changes
 
@@ -38,7 +40,7 @@ On a test site, import one file under **Tools → Import → WordPress**: [Engli
 ### English and Persian
 
 - The menu, post headings, article column, sidebar, and form labels follow the reading direction. Date badges sit opposite their titles without covering them.
-- The layout stacks on small screens rather than forcing the desktop canvas to scroll sideways. The 404 and copyright copy now follow Site Language.
+- The layout stacks on small screens rather than forcing the desktop canvas to scroll sideways. The 404 and copyright copy use the theme language.
 
 ### Screenshots and packaging
 
