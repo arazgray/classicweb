@@ -18,7 +18,7 @@ The original Heshzad blog layout, with its dark navigation bar, date badges, and
 
 Upload the theme ZIP under **Appearance → Themes → Add New → Upload Theme**. When upgrading, keep the `classicweb` directory name so WordPress retains the theme’s saved settings.
 
-Assign a menu to **Primary navigation**. The original **Sidebar Widgets** and **Bottombar** areas are available under **Appearance → Widgets**. The classic fixed-width layout is retained.
+Assign a menu to **Primary navigation**. The original **Sidebar Widgets** and **Bottombar** areas are available under **Appearance → Widgets**. The desktop layout keeps its original width; the columns fit smaller screens.
 
 Tested on WordPress 7.2 and PHP 8.5. Choose **English (United States)** or **فارسی** under **Settings → General → Site Language**. For another language, start with [`languages/classicweb.pot`](languages/classicweb.pot).
 
@@ -28,12 +28,24 @@ On a test site, import one file under **Tools → Import → WordPress**: [Engli
 
 ## WordPress 7.2 changes
 
-- Restored the fixed-width layout, date badges, and both widget areas.
+### Compatibility and original design
+
+- Published the classic theme from the original local source. Restored the original desktop width, date badges, artwork, and both widget areas.
 - Replaced the separate browser-detection script with WordPress-enqueued styles while retaining the original browser-specific stylesheets.
-- Updated archive, search, and 404 templates. Sharing controls now use links for the current post.
+- Updated archive, search, and 404 templates. Sharing controls use links for the current post. WordPress supplies titles, site icons, and feeds; meta descriptions follow site or post data.
 - Moved comments, threaded replies, and the comment-cookie consent field to WordPress.
 
-[Restoration PR #1](https://github.com/arazgray/classicweb/pull/1)
+### English and Persian
+
+- The menu, post headings, article column, sidebar, and form labels follow the reading direction. Date badges sit opposite their titles without covering them.
+- The layout stacks on small screens rather than forcing the desktop canvas to scroll sideways. The 404 and copyright copy now follow Site Language.
+
+### Screenshots and packaging
+
+- Added separate English and Persian demo imports and current captures from WordPress 7.2 and PHP 8.5. The historical screenshot is still included.
+- Recorded version and requirements, plus Araz Gray’s author details, in `style.css`. The ZIP uses the `classicweb/` directory.
+
+[Restoration #1](https://github.com/arazgray/classicweb/pull/1) · [Bilingual demos #2](https://github.com/arazgray/classicweb/pull/2)
 
 ## Notes
 

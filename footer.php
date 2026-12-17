@@ -12,7 +12,10 @@
                 <div id="footer-inside" class="center">
                     <div id="footer-right">
                     <?php echo '<a href="#header">';bloginfo('name'); echo "</a>&trade; - "; bloginfo('description'); echo "<br>" ?>
-                    کپی‌رایت &copy; 2005-<?php echo date("Y");?>، تمامی حقوق نوشته‌ها و برخی از تصاویر محفوظ است.
+                    <?php
+                    /* translators: %s: Current year. */
+                    printf( esc_html__( 'Copyright © 2005–%s. All rights reserved for the posts and some images.', 'classicweb' ), esc_html( wp_date( 'Y' ) ) );
+                    ?>
                     </div>
                     <div id="footer-left">
                         <img src="<?php echo get_template_directory_uri();?>/images/html5.png" id="html5">
