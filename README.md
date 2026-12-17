@@ -1,34 +1,28 @@
 # ClassicWeb
 
-A classic blog layout with a white masthead, dark menu strip, date badges, and a widget sidebar.
+The original Heshzad blog layout, with its dark navigation bar, date badges, and sidebar.
 
-![ClassicWeb in Persian with a dark toolbar, stacked gray date badges, and sidebar widgets](docs/home.png)
+![Original ClassicWeb screenshot](screenshot.png)
 
-[Mobile home page](docs/mobile.png) · [Mobile article and comments](docs/post-mobile.png)
+[See the restored theme running on WordPress 7.2](docs/restored.png)
 
-## Setup
+## Install
 
-Download the repository ZIP. In WordPress, go to **Appearance → Themes → Add New → Upload Theme**, then activate **ClassicWeb**. The theme was tested with WordPress 7.2 and PHP 8.5 and requires PHP 8.2 or later.
+Upload the theme ZIP under **Appearance → Themes → Add New → Upload Theme**. When upgrading, keep the `classicweb` directory name so WordPress retains the theme’s saved settings.
 
-If you are replacing an older installation, back up the site and keep the existing theme folder name. WordPress uses it to associate saved theme settings and menu assignments with the theme.
+Assign a menu to **Primary navigation**. The original **Sidebar Widgets** and **Bottombar** areas are available under **Appearance → Widgets**. The classic fixed-width layout is retained.
 
-Set the site name, tagline, logo, and site icon in WordPress. Put your pages in **Primary navigation** and add widgets to **Sidebar Widgets** or **Bottombar**. The category strip and date badges are built from your posts.
-
-Posts support categories, tags, featured images, and threaded comments. Use the block editor or the classic editor. If another plugin handles descriptions, you can disable the theme’s meta description with the `classicweb_meta_description` filter.
+Tested on WordPress 7.2 and PHP 8.5. Choose **English (United States)** or **فارسی** under **Settings → General → Site Language**. For another language, start with [`languages/classicweb.pot`](languages/classicweb.pot).
 
 ## Demo
 
-Import [`demo/content.xml`](demo/content.xml) on a test site with **Tools → Import → WordPress**. Set the home page to **Your latest posts** and assign the sample pages to your primary menu. Choose **فارسی** to match the screenshot.
+Import [`demo/content.xml`](demo/content.xml) into a test site via **Tools → Import → WordPress**. The sample posts, pages, and comment do not change your site settings.
 
-## Languages
+## Notes
 
-Choose **English (United States)** or **فارسی** under **Settings → General → Site Language**. The theme follows the site’s reading direction and translates interface labels. To add a language, start with [`languages/classicweb.pot`](languages/classicweb.pot). Translate your menu labels and content in WordPress.
+The original all-rights-reserved notice remains in place. Comment replies and the comment consent cookie are handled by WordPress.
 
-## About this theme
-
-The theme was originally used for Heshzad. Social links and search now use links and forms that work without the old JavaScript bundle.
-
-[Araz Gray](https://arazgray.com/) · [contact@arazgray.com](mailto:contact@arazgray.com) · [All rights reserved](LICENSE)
+[Araz Gray](https://arazgray.com/) · [contact@arazgray.com](mailto:contact@arazgray.com) · [License](LICENSE)
 
 ## More themes by Araz Gray
 

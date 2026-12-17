@@ -1,10 +1,18 @@
-/*   
-Theme Name: Heshzad
-Theme URI: http://heshzad.com
-Description: A custimzed theme for heshzad blog.
-Author: Alireza Gholami
-Version: 1.00
-Copyright: Copyright (c) 2013 - All right reserved.
+/*
+Theme Name: ClassicWeb
+Theme URI: https://github.com/arazgray/classicweb
+Author: Araz Gray
+Author URI: https://arazgray.com/
+Author Email: contact@arazgray.com
+Description: The original ClassicWeb classic WordPress theme.
+Version: 2.0.1
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 8.2
+License: All rights reserved
+Text Domain: classicweb
+Domain Path: /languages
+Tags: blog, translation-ready, rtl-language-support
 */
 
 

@@ -1,17 +1,17 @@
-            <!-- Bottombar -->    
+            <!-- Bottombar -->
             <div id="bottombar" class="center">
-                <div id="bottombar-inside" class="center" class="widget-area"> 
+                <div id="bottombar-inside" class="center" class="widget-area">
 
-						<?php if ( ! dynamic_sidebar( 'Footer' ) ) : ?>       
-						<?php endif; // end sidebar widget area ?>   
+                        <?php if ( ! dynamic_sidebar( 'bottombar' ) ) : ?>
+                        <?php endif; // end sidebar widget area ?>
 
                 </div>
             </div>
             <!-- Footer -->
             <footer id="footer" class="center">
                 <div id="footer-inside" class="center">
-                    <div id="footer-right">         
-					<?php echo '<a href="#header">';bloginfo('name'); echo "</a>&trade; - "; bloginfo('description'); echo "<br>" ?>
+                    <div id="footer-right">
+                    <?php echo '<a href="#header">';bloginfo('name'); echo "</a>&trade; - "; bloginfo('description'); echo "<br>" ?>
                     کپی‌رایت &copy; 2005-<?php echo date("Y");?>، تمامی حقوق نوشته‌ها و برخی از تصاویر محفوظ است.
                     </div>
                     <div id="footer-left">
@@ -21,5 +21,6 @@
                 </div>
             </footer>
         </div>
-    </body>
+    <?php wp_footer(); ?>
+</body>
 </html>

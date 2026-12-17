@@ -1,156 +1,95 @@
 <?php
-	if (function_exists('register_sidebar'))
-	 {
-    	register_sidebar(array(
-    		'name' => 'Sidebar Widgets',
-    		'id'   => 'sidebar-widgets',
-    		'description'   => 'Widgets for the sidebar.',
-    		'before_widget' => '<div class="sidebar-menu">',
-    		'after_widget'  => '</span></div>',
-    		'before_title'  => '<span class="sidebar-menu-title">',
-    		'after_title'   => '</span><span class="sidebar-menu-inside">'
-    	));
+defined( 'ABSPATH' ) || exit;
 
-	register_sidebar(
-		array(
-			'id' => 'bottombar',
-			'name' => __( 'Bottombar' ),
-			'description' => __( 'Widgets for bottombar.' ),
-			'before_widget' => '<div class="bottombar-menu">',
-			'after_widget' => '</span></div>',
-			'before_title' => '<span class="bottombar-menu-title">',
-			'after_title' => '</span><span class="bottombar-menu-inside">'
-		));
+function classicweb_setup() {
+    load_theme_textdomain( 'classicweb', get_template_directory() . '/languages' );
+    add_theme_support( 'title-tag' );
+    add_theme_support( 'automatic-feed-links' );
+    add_theme_support( 'post-thumbnails' );
+    add_theme_support( 'responsive-embeds' );
+    register_nav_menu( 'primary', __( 'Primary navigation', 'classicweb' ) );
+}
+add_action( 'after_setup_theme', 'classicweb_setup' );
+
+function classicweb_assets() {
+    $version = wp_get_theme( get_template() )->get( 'Version' );
+    $uri = get_template_directory_uri() . '/';
+    $dependencies = array();
+    wp_enqueue_style( 'classicweb-reset', $uri . 'reset.css', $dependencies, $version );
+    $dependencies = array( 'classicweb-reset' );
+    wp_enqueue_style( 'classicweb', $uri . 'style.css', $dependencies, $version );
+    if ( ! is_rtl() ) {
+        wp_add_inline_style( 'classicweb', '#main-container,h2,#content-archive-title,#content-notfound,.sidebar-menu-inside,.content-posts-top-description,.content-comments-item-content p,.comment-respond form textarea{direction:ltr;text-align:left}' );
     }
-	
-	
-	//set custum css for aboutsocialnetworks
-	function getSocialCss()
-	{
-		$userInfo=getBrowser();
-		if ($userInfo['browserCode']==1){echo '<link rel="stylesheet" type="text/css" href="' .  get_template_directory_uri()  . '/style-chrome.css">';}
-		else {echo '<link rel="stylesheet" type="text/css" href="' .  get_template_directory_uri()  . '/style-other.css">';   }
-	}
-	
-	//get user browser detail
-	function getBrowser() 
-	{ 
-		$u_agent = $_SERVER['HTTP_USER_AGENT']; 
-		$bname = 'Unknown';
-	
-		// Next get the name of the useragent yes seperately and for good reason
-		if(preg_match('/MSIE/i',$u_agent) && !preg_match('/Opera/i',$u_agent)) 
-		{ 
-			$bname = '2'; //IE 
-			$ub = "MSIE"; 
-		} 
-		elseif(preg_match('/Firefox/i',$u_agent)) 
-		{ 
-			$bname = '3'; //FF
-			$ub = "Firefox"; 
-		} 
-		elseif(preg_match('/Chrome/i',$u_agent)) 
-		{ 
-			$bname = '1'; //Chrome
-			$ub = "Chrome"; 
-		} 
-		elseif(preg_match('/Safari/i',$u_agent)) 
-		{ 
-			$bname = '4'; //Safari
-			$ub = "Safari"; 
-		} 
-		elseif(preg_match('/Opera/i',$u_agent)) 
-		{ 
-			$bname = '5'; //Opera
-			$ub = "Opera"; 
-		} 
-		elseif(preg_match('/Netscape/i',$u_agent)) 
-		{ 
-			$bname = '6'; //
-			$ub = "Netscape"; 
-		} 
-	
-		return array(
-			'userAgent' => $u_agent,
-			'browserCode'      => $bname,
-		);
-	} 
-	
-	//removing title from category list
-	function wp_list_categories_remove_title_attributes($output) {
-    $output = preg_replace('` title="(.+)"`', '', $output);
-    return $output;
-	}
-	add_filter('wp_list_categories', 'wp_list_categories_remove_title_attributes');
+    $agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+    $browser_style = stripos( $agent, 'Chrome' ) !== false ? 'style-chrome.css' : 'style-other.css';
+    wp_enqueue_style( 'classicweb-browser', $uri . $browser_style, array( 'classicweb' ), $version );
+    if ( is_child_theme() ) {
+        wp_enqueue_style( 'classicweb-child', get_stylesheet_uri(), array( 'classicweb' ), wp_get_theme()->get( 'Version' ) );
+    }
+    if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+        wp_enqueue_script( 'comment-reply' );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'classicweb_assets' );
 
-	//catch first image of post
-	function catch_that_image() {
-	  global $post, $posts;
-	  $first_img = '';
-	  ob_start();
-	  ob_end_clean();
-	  $output = preg_match_all('/<img.+src=[\'"]([^\'"]+)[\'"].*>/i', $post->post_content, $matches);
-	  $first_img = $matches[1][0];
-	
-	  if(empty($first_img)) {
-		$first_img = "/path/to/default.png";
-	  }
-	  return $first_img;
-	}
-	
-	//get MoreLink on search page result
-	function new_excerpt_more($more) {
-	global $post;
-	return '... <a href="'. get_permalink($post->ID) . '">(ادامه مطلب)</a>';
-	}
-	add_filter('excerpt_more', 'new_excerpt_more');
-	
+function classicweb_head() {
+    if ( ! has_site_icon() && is_file( get_theme_file_path( 'favicon.ico' ) ) ) {
+        printf( '<link rel="icon" href="%s">' . "\n", esc_url( get_theme_file_uri( 'favicon.ico' ) ) );
+    }
+    if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' )
+        || defined( 'SEOPRESS_VERSION' ) || defined( 'THE_SEO_FRAMEWORK_VERSION' ) ) {
+        return;
+    }
 
-	//Customize comment theme
-	function mytheme_comment($comment, $args, $depth) {
-			$GLOBALS['comment'] = $comment;
-			extract($args, EXTR_SKIP);
-	
-			if ( 'div' == $args['style'] ) {
-				$tag = 'div';
-				$add_below = 'comment';
-			} else {
-				$tag = 'div';
-				$add_below = 'div-comment';
-			}
-	?>
-			<<?php echo $tag ?> 
-			<?php comment_class(empty( $args['has_children'] ) ? '' : 'parent') ?> id="comment-<?php comment_ID() ?>">
-			<?php if ( 'div' != $args['style'] ) : ?>
-            <div class="content-comments-item" id="div-comment-<?php comment_ID() ?>" >
-			<?php endif; ?>
-			<div class="content-comments-item-top">
-				<?php if ($args['avatar_size'] != 0) echo '<span class="commenter-avatar">' . get_avatar( $comment, "192" ) . '</span>'; ?>
-                <span class="commenter-name">
-                
-					<?php 
-					echo get_comment_author_link(); 
-					if (strpos(get_comment_author_link(),get_the_author_meta('display_name')) !== false)
-					{echo "<label>(نویسنده)</label>";}
-					?>
-                </span>
-                <span class="comment-date"><?php echo get_comment_date() . " " . get_comment_time(); ?>&nbsp;<?php edit_comment_link('ویرایش دیدگاه','(',')'); ?></span>
-                <span class="hr"></span>
-			</div>
+    $description = '';
+    if ( is_home() || is_front_page() ) {
+        $description = get_bloginfo( 'description' );
+    } elseif ( is_singular() ) {
+        $post = get_queried_object();
+        if ( $post instanceof WP_Post && 'publish' === $post->post_status && '' === $post->post_password ) {
+            $description = get_the_excerpt( $post );
+        }
+    } elseif ( is_category() || is_tag() ) {
+        $description = term_description();
+    }
+    $description = apply_filters( 'classicweb_meta_description', wp_trim_words( strip_shortcodes( $description ), 28 ) );
+    if ( is_string( $description ) && '' !== trim( $description ) ) {
+        printf( '<meta name="description" content="%s">' . "\n", esc_attr( $description ) );
+    }
+}
+add_action( 'wp_head', 'classicweb_head', 5 );
 
-               <span class="content-comments-item-content"> 
-               
-				<?php if ($comment->comment_approved == '0') : ?>
-                <span class="content-comments-item-wait">
-                <em><?php _e('Your comment is awaiting moderation.') ?></em>
-                </span><?php endif; ?>
-				<?php comment_text() ?>                
-		   	   <span><?php comment_reply_link(array_merge( $args, array('add_below' => $add_below, 'depth' => $depth, 'max_depth' => $args['max_depth']))) ?></span>
-			</div>
-			<?php if ( 'div' != $args['style'] ) : ?>
-			</div>
-			<?php endif; ?>
-	<?php
-			}
+function classicweb_widgets() {
+    register_sidebar( array(
+        'name'          => __( 'Sidebar Widgets', 'classicweb' ),
+        'id'            => 'sidebar-widgets',
+        'before_widget' => '<div class="sidebar-menu">',
+        'after_widget'  => '</span></div>',
+        'before_title'  => '<span class="sidebar-menu-title">',
+        'after_title'   => '</span><span class="sidebar-menu-inside">',
+    ) );
+    register_sidebar( array(
+        'name'          => __( 'Bottombar', 'classicweb' ),
+        'id'            => 'bottombar',
+        'before_widget' => '<div class="bottombar-menu">',
+        'after_widget'  => '</span></div>',
+        'before_title'  => '<span class="bottombar-menu-title">',
+        'after_title'   => '</span><span class="bottombar-menu-inside">',
+    ) );
+}
+add_action( 'widgets_init', 'classicweb_widgets' );
 
-?>
+function classicweb_comment( $comment, $args, $depth ) {
+    ?>
+    <li <?php comment_class( '', $comment ); ?> id="comment-<?php comment_ID(); ?>">
+        <div class="content-comments-item">
+            <span class="commenter-name" dir="auto"><?php echo get_comment_author_link( $comment ); ?></span>
+            <?php comment_text( $comment ); ?>
+            <?php if ( '0' === $comment->comment_approved ) : ?>
+                <em><?php esc_html_e( 'Your comment is awaiting moderation.', 'classicweb' ); ?></em>
+            <?php endif; ?>
+            <?php comment_reply_link( array_merge( $args, array( 'depth' => $depth ) ), $comment ); ?>
+        </div>
+    <?php
+}
