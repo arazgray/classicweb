@@ -1,0 +1,141 @@
+# Translations for classicweb.
+# Distributed under the same license as classicweb.
+msgid ""
+msgstr ""
+"Project-Id-Version: classicweb VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-17 00:00+0000\n"
+"PO-Revision-Date: 2026-12-17 00:00+0000\n"
+"Last-Translator: Theme contributors\n"
+"Language: tr_TR\n"
+"Language-Team: tr_TR <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#. Author of the theme
+#: style.css:4
+msgid "Araz Gray"
+msgstr "Araz Gray"
+
+#: 404.php:10
+msgid "404 — Page not found."
+msgstr "404 — Sayfa bulunamadı."
+
+#: 404.php:11
+msgid "Try the search above. If you think something is wrong, please report it on the contact page."
+msgstr ""
+"Yukarıdaki aramayı kullanın. Bir sorun olduğunu düşünüyorsanız iletişim sayfasından bize "
+"bildirin."
+
+#: comments.php:21
+msgid "Your comment"
+msgstr "Yorumunuz"
+
+#. translators: %s: Current year.
+#: footer.php:17
+#, python-format
+msgid "Copyright © 2005–%s. All rights reserved for the posts and some images."
+msgstr "Telif hakkı © 2005–%s. Yazıların ve bazı görsellerin tüm hakları saklıdır."
+
+#: footer.php:22
+msgid "HTML5 and related technologies."
+msgstr "HTML5 ve ilgili teknolojiler."
+
+#: functions.php:13 header.php:48
+msgid "Primary navigation"
+msgstr "Ana gezinme menüsü"
+
+#: functions.php:66
+msgid "Sidebar Widgets"
+msgstr "Kenar çubuğu bileşenleri"
+
+#: functions.php:74
+msgid "Bottombar"
+msgstr "Alt çubuk"
+
+#: functions.php:91
+msgid "Your comment is awaiting moderation."
+msgstr "Yorumunuz onay bekliyor."
+
+#: functions/theme-language.php:35
+msgid "Select a valid theme language."
+msgstr "Geçerli bir tema dili seçin."
+
+#: functions/theme-language.php:43
+msgid "Theme Settings"
+msgstr "Tema ayarları"
+
+#: functions/theme-language.php:81
+msgid "Theme Language"
+msgstr "Tema dili"
+
+#: functions/theme-language.php:84
+msgid "Use WordPress Site Language"
+msgstr "WordPress site dilini kullan"
+
+#: functions/theme-language.php:89
+msgid ""
+"Changes the public theme interface and text direction. The dashboard and your content are "
+"not changed."
+msgstr ""
+"Sitenin ziyaretçilere görünen arayüzünü ve yazı yönünü değiştirir. Yönetim paneli ve "
+"içerikleriniz değişmez."
+
+#: header.php:26 header.php:28
+msgid "Search"
+msgstr "Ara"
+
+#: header.php:54
+msgid "Home"
+msgstr "Ana sayfa"
+
+#: index.php:8
+msgid "Search results"
+msgstr "Arama sonuçları"
+
+#: index.php:17
+msgid "Newer posts"
+msgstr "Daha yeni yazılar"
+
+#: index.php:17
+msgid "Older posts"
+msgstr "Daha eski yazılar"
+
+#: index.php:22
+msgid "No results found."
+msgstr "Sonuç bulunamadı."
+
+#: index.php:23
+msgid "Try searching for something else."
+msgstr "Başka bir şey aramayı deneyin."
+
+#: template-parts/entry.php:15
+msgid "Published in"
+msgstr "Yayımlandığı yer"
+
+#: template-parts/entry.php:16
+msgid "Edit"
+msgstr "Düzenle"
+
+#: template-parts/entry.php:29
+msgid "Continue reading"
+msgstr "Okumaya devam et"
+
+#: template-parts/entry.php:40
+msgid "Share:"
+msgstr "Paylaş:"
+
+#: template-parts/entry.php:42
+msgid "Facebook"
+msgstr "Facebook"
+
+#: template-parts/entry.php:44
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#: template-parts/entry.php:45
+msgid "Email"
+msgstr "E-posta"
