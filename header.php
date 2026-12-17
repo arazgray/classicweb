@@ -2,6 +2,7 @@
 <html <?php language_attributes(); ?>>
 <head>
     <meta charset="<?php bloginfo( 'charset' ); ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
@@ -22,9 +23,9 @@
 
                     <form role="search" method="get" id="searchform" class="searchform" action="<?php echo esc_url( home_url() ); ?>">
 
-                        <input id="header-search-button" type="submit" value="" aria-label="<?php esc_attr_e( 'Search', 'classicweb' ); ?>">
+                        <input id="header-search-textbox" type="search" name="s" placeholder="<?php esc_attr_e( 'Search', 'classicweb' ); ?>" aria-label="<?php esc_attr_e( 'Search', 'classicweb' ); ?>">
 
-                        <input id="header-search-textbox" type="text" name="s" placeholder="<?php esc_attr_e( 'Search', 'classicweb' ); ?>" aria-label="<?php esc_attr_e( 'Search', 'classicweb' ); ?>">
+                        <input id="header-search-button" type="submit" value="" aria-label="<?php esc_attr_e( 'Search', 'classicweb' ); ?>">
 
                     </form>
 
@@ -44,7 +45,7 @@
 
 
 
-            <nav id="navbar">
+            <nav id="navbar" aria-label="<?php esc_attr_e( 'Primary navigation', 'classicweb' ); ?>">
 
                 <div class="center" id="navbar-inside">
 
@@ -52,7 +53,7 @@
 
                     <a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'classicweb' ); ?></a>
 
-                    <?php wp_nav_menu( array( 'theme_location' => 'primary', 'link_after' => '<img src="' . get_template_directory_uri() . '/images/navbar-break.png">' ) ); ?>
+                    <?php wp_nav_menu( array( 'theme_location' => 'primary', 'link_after' => '<img alt="" src="' . esc_url( get_theme_file_uri( 'images/navbar-break.png' ) ) . '">' ) ); ?>
 
                     <img src="<?php echo get_template_directory_uri();?>/images/navbar-break.png" height="38px" width="2px">
 

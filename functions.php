@@ -18,14 +18,12 @@ function classicweb_assets() {
     wp_enqueue_style( 'classicweb-reset', $uri . 'reset.css', $dependencies, $version );
     $dependencies = array( 'classicweb-reset' );
     wp_enqueue_style( 'classicweb', $uri . 'style.css', $dependencies, $version );
-    if ( ! is_rtl() ) {
-        wp_add_inline_style( 'classicweb', '#main-container,h2,#content-archive-title,#content-notfound,.sidebar-menu-inside,.content-posts-top-description,.content-comments-item-content p,.comment-respond form textarea{direction:ltr;text-align:left}' );
-    }
     $agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
     $browser_style = stripos( $agent, 'Chrome' ) !== false ? 'style-chrome.css' : 'style-other.css';
     wp_enqueue_style( 'classicweb-browser', $uri . $browser_style, array( 'classicweb' ), $version );
+    wp_enqueue_style( 'classicweb-layout', $uri . 'layout.css', array( 'classicweb-browser' ), $version );
     if ( is_child_theme() ) {
-        wp_enqueue_style( 'classicweb-child', get_stylesheet_uri(), array( 'classicweb' ), wp_get_theme()->get( 'Version' ) );
+        wp_enqueue_style( 'classicweb-child', get_stylesheet_uri(), array( 'classicweb-layout' ), wp_get_theme()->get( 'Version' ) );
     }
     if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
         wp_enqueue_script( 'comment-reply' );
